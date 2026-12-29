@@ -251,7 +251,7 @@ class ApiBehaviorTest extends TestCase
         $response = new MockResponse('{"data":[]}');
         $client = $this->clientWith($class, $response);
 
-        $client->$method(...$args);
+        $client->{$method}(...$args);
 
         $this->assertSame($expectedUrl, $this->withoutQuery($response->getRequestUrl()));
     }
